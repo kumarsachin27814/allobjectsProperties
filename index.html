@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Object project </h2>
+    <h3>Create object </h3>
+    Name:<input type="text" id="name">
+    Age:<input type="text" id="age">
+    City:<input type="text" id="city">
+    <button onclick="createobject()">Create object </button>
+    <h3>Add Property</h3>
+    Key:<input type="text" id="addkey">
+    value:<input type="text" id="addvalue">
+    <button onclick="addproperty()">Add Property </button>
+    <h3>Delete property </h3>
+    Key:<input id="delkey">
+    <button onclick="deleteproperty()">Delete key </button>
+    <h3>Replace / update property </h3>
+    Key:<input id="repalcekey">
+    New value:<input id="replacevalue">
+    <button onclick="repalaceproperty()">Repalce  </button>
+    <h3>Nested object </h3>
+    Subject:<input id="subname">
+    Marks:<input id="submarks">
+    <button onclick="addNested()">Add/Update Subject  </button><br>
+    <button onclick="showobject()">Show Result   </button>
+    <pre id="res">
+
+    </pre>
+
+    <script>
+        let studentdata = {} // const non premitive ke use hota h lekin yha pe to pehle intilize ho raha and bad me asign ho raha h isliye let use kar 
+        function createobject(){
+            studentdata={
+               Name : document.getElementById("name").value,
+               Age  :  document.getElementById("age").value,
+               City : document.getElementById("city").value,
+               marks : {}
+              
+            }
+           // console.log(studentdata)
+           // let marks{a,b,c,d} = studentdata
+            showobject()
+            
+        }
+        function addproperty(){
+
+            let  Key = document.getElementById("addkey").value
+            let values = document.getElementById("addvalue").value
+            studentdata[Key] = values 
+            showobject()
+
+        }
+        function deleteproperty(){
+            let  Key = document.getElementById("delkey").value
+            delete studentdata[Key]
+            showobject()
+            
+        }
+        function repalaceproperty(){
+            let key = document.getElementById("repalcekey").value
+            let Newvalue = document.getElementById("replacevalue").value
+            studentdata[key] = Newvalue
+            showobject()
+
+        }
+        function addNested(){
+            let key = document.getElementById("subname").value 
+            let values = document.getElementById("submarks").value
+            studentdata.marks[key] = values
+            showobject();
+        }
+        function showobject(){
+            let v = JSON.stringify(studentdata)
+            document.getElementById("res").innerHTML=v
+        }
+        
+
+    </script>
+    
+</body>
+</html>
